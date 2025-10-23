@@ -1730,9 +1730,6 @@ class MediaFile(object):
 
         :param descriptor: an instance of :class:`MediaField`.
         """
-        if not isinstance(descriptor, MediaField):
-            raise ValueError(
-                u'{0} must be an instance of MediaField'.format(descriptor))
         if name in cls.__dict__:
             raise ValueError(
                 u'property "{0}" already exists on MediaFile'.format(name))
