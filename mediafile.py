@@ -1540,7 +1540,7 @@ class ImageListField(ListMediaField):
 
 # MediaFile is a collection of fields.
 
-class MediaFile(object):
+class MediaFile():
     """Represents a multimedia file on disk and provides access to its
     metadata.
     """
