@@ -1325,8 +1325,7 @@ class ListMediaField(MediaField):
         """Returns a ``MediaField`` descriptor that gets and sets the
         first item.
         """
-        options = {'out_type': self.out_type}
-        return MediaField(*self._styles, **options)
+        return MediaField(*self._styles, out_type=self.out_type)
 
 
 class DateField(MediaField):
