@@ -1049,10 +1049,17 @@ class MP3ImageStorageStyle(ListStorageStyle, MP3StorageStyle):
 
 
 class MP3SoundCheckStorageStyle(SoundCheckStorageStyleMixin,
-                                MP3DescStorageStyle):
+    MP3DescStorageStyle):
+
     def __init__(self, index=0, **kwargs):
-        super(MP3SoundCheckStorageStyle, self).__init__(**kwargs)
+        """Initialize MP3 SoundCheck storage style.
+        
+        Args:
+            index: Which part of the gain/peak pair this field represents (0 or 1)
+            **kwargs: Additional arguments passed to MP3DescStorageStyle
+        """
         self.index = index
+        super(MP3SoundCheckStorageStyle, self).__init__(**kwargs)
 
 
 class ASFImageStorageStyle(ListStorageStyle):
