@@ -900,11 +900,6 @@ class MP3DescStorageStyle(MP3StorageStyle):
 
         # Try modifying in place.
         found = False
-        for frame in frames:
-            if frame.desc.lower() == self.description.lower():
-                setattr(frame, self.attr, value)
-                frame.encoding = mutagen.id3.Encoding.UTF8
-                found = True
 
         # Try creating a new frame.
         if not found:
