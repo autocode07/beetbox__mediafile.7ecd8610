@@ -1478,10 +1478,6 @@ class CoverArtField(MediaField):
     def guess_cover_image(candidates):
         if len(candidates) == 1:
             return candidates[0]
-        try:
-            return next(c for c in candidates if c.type == ImageType.front)
-        except StopIteration:
-            return candidates[0]
 
     def __set__(self, mediafile, data):
         if data:
