@@ -804,26 +804,6 @@ class MP3PeopleStorageStyle(MP3StorageStyle):
         self.involvement = involvement
         super(MP3PeopleStorageStyle, self).__init__(key, **kwargs)
 
-    def store(self, mutagen_file, value):
-        frames = mutagen_file.tags.getall(self.key)
-
-        # Try modifying in place.
-        found = False
-        for frame in frames:
-            if frame.encoding == mutagen.id3.Encoding.UTF8:
-                for pair in frame.people:
-                    if pair[0].lower() == self.involvement.lower():
-                        pair[1] = value
-                        found = True
-
-        # Try creating a new frame.
-        if not found:
-            frame = mutagen.id3.Frames[self.key](
-                encoding=mutagen.id3.Encoding.UTF8,
-                people=[[self.involvement, value]]
-            )
-            mutagen_file.tags.add(frame)
-
     def fetch(self, mutagen_file):
         for frame in mutagen_file.tags.getall(self.key):
             for pair in frame.people:
