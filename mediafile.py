@@ -885,13 +885,6 @@ class MP3DescStorageStyle(MP3StorageStyle):
     ``multispec`` specifies if frame data is ``mutagen.id3.MultiSpec``
     which means that the data is being packed in the list.
     """
-    def __init__(self, desc=u'', key='TXXX', attr='text', multispec=True,
-                 **kwargs):
-        assert isinstance(desc, six.text_type)
-        self.description = desc
-        self.attr = attr
-        self.multispec = multispec
-        super(MP3DescStorageStyle, self).__init__(key=key, **kwargs)
 
     def store(self, mutagen_file, value):
         frames = mutagen_file.tags.getall(self.key)
@@ -916,6 +909,13 @@ class MP3DescStorageStyle(MP3StorageStyle):
             if self.id3_lang:
                 frame.lang = self.id3_lang
             mutagen_file.tags.add(frame)
+    def __init__(self, desc=u'', key='TXXX', attr='text', multispec=True,
+                 **kwargs):
+        assert isinstance(desc, six.text_type)
+        self.description = desc
+        self.attr = attr
+        self.multispec = multispec
+        super(MP3DescStorageStyle, self).__init__(key=key, **kwargs)
 
     def fetch(self, mutagen_file):
         for frame in mutagen_file.tags.getall(self.key):
