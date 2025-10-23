@@ -917,16 +917,6 @@ class MP3DescStorageStyle(MP3StorageStyle):
                 frame.lang = self.id3_lang
             mutagen_file.tags.add(frame)
 
-    def fetch(self, mutagen_file):
-        for frame in mutagen_file.tags.getall(self.key):
-            if frame.desc.lower() == self.description.lower():
-                if not self.multispec:
-                    return getattr(frame, self.attr)
-                try:
-                    return getattr(frame, self.attr)[0]
-                except IndexError:
-                    return None
-
     def delete(self, mutagen_file):
         found_frame = None
         for frame in mutagen_file.tags.getall(self.key):
